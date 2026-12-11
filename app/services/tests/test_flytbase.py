@@ -1156,3 +1156,9 @@ def test_transform_notification_minimal_and_missing_location():
     assert flytbase.transform_notification_to_observation(
         DRONE_ID, {"level": "info"}, RECORDED_AT, 10.0, None,
     ) is None
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Drone positions, dock status and on-site weather, every five minutes."
